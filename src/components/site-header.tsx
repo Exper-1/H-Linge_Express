@@ -8,7 +8,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-white/70 bg-white/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 py-3 sm:px-5 lg:px-8">
         <Link href="/" className="flex items-center gap-2 font-bold text-navy">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald text-white">LE</span>
           <span className="hidden sm:block">Linge Express <span className="text-emerald">Quartier</span></span>

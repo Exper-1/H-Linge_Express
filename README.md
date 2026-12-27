@@ -53,6 +53,14 @@ Ne jamais publier la clé `SUPABASE_SERVICE_ROLE_KEY` dans le frontend.
 
 L’intégration réelle n’est pas activée sans fournisseur. Configurez les variables du `.env.example`. Les paiements sont laissés en état `pending` ou `processing` jusqu’à confirmation vérifiée côté serveur. Aucun paiement réel n’est simulé comme réussi.
 
+## État actuel
+
+- Interface publique, vitrines dynamiques et recherche locale : opérationnelles.
+- Démonstration clairement identifiée : les pressings, avis et commandes visibles sont fictifs.
+- Supabase : migration préparée, authentification et lectures configurables.
+- Création de commande, paiement réel, confirmation de suivi et fonctions administratives : non disponibles tant que Supabase et les API serveur ne sont pas configurés.
+- Première zone commerciale préparée : Hêvié Dodji, avec calendrier `Africa/Porto-Novo`.
+
 ## Commandes
 
 ```powershell

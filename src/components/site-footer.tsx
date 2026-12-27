@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-slate-200 bg-white">
+    <footer className="mt-12 hidden border-t border-slate-200 bg-white sm:block sm:mt-20">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 md:grid-cols-4 lg:px-8">
         <div>
           <div className="font-bold text-navy">Linge Express Quartier</div>

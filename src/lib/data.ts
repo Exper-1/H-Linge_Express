@@ -8,6 +8,12 @@ export type Pressing = {
   accent: string;
   delivery: string;
   phone: string;
+  address: string;
+  whatsapp: string;
+  openingHours: string;
+  zones: string[];
+  deadline: string;
+  photos: string[];
 };
 
 export type Service = {
@@ -17,9 +23,9 @@ export type Service = {
 };
 
 export const pressings: Pressing[] = [
-  { slug: "cotonou-propre", name: "Cotonou Propre", district: "Ganhi · Cotonou", description: "Pressing premium pour particuliers et professionnels.", rating: 4.9, reviews: 128, accent: "#0FA66E", delivery: "Gratuite dès 15 000 FCFA", phone: "+229 01 66 00 10 10" },
-  { slug: "atelier-clair", name: "Atelier Clair", district: "Cadjehoun · Cotonou", description: "Soin délicat du linge, repassage minutieux.", rating: 4.8, reviews: 96, accent: "#2F80ED", delivery: "Collecte disponible", phone: "+229 01 66 11 20 20" },
-  { slug: "pressing-etoile", name: "Pressing Étoile", district: "Houéyiho · Cotonou", description: "Service express et entretien haut de gamme.", rating: 4.7, reviews: 84, accent: "#F59E0B", delivery: "Livraison le lendemain", phone: "+229 01 67 30 40 50" },
+  { slug: "cotonou-propre", name: "Cotonou Propre", district: "Hêvié Dodji · Atlantique", description: "Pressing de démonstration premium pour particuliers et professionnels.", rating: 4.9, reviews: 128, accent: "#0FA66E", delivery: "Gratuite dès 15 000 FCFA", phone: "+229 01 66 00 10 10", address: "Rue principale, Hêvié Dodji, Atlantique", whatsapp: "+229 01 66 00 10 10", openingHours: "Lundi–Samedi : 08 h 00–18 h 30", zones: ["Hêvié Dodji", "Calavi", "Akassato"], deadline: "24 à 48 heures", photos: ["", "", ""] },
+  { slug: "atelier-clair", name: "Atelier Clair", district: "Hêvié Dodji · Atlantique", description: "Pressing fictif spécialisé dans le soin délicat du linge.", rating: 4.8, reviews: 96, accent: "#2F80ED", delivery: "Collecte disponible", phone: "+229 01 66 11 20 20", address: "Marché de Hêvié Dodji, Atlantique", whatsapp: "+229 01 66 11 20 20", openingHours: "Lundi–Vendredi : 08 h 00–18 h 00", zones: ["Hêvié Dodji", "Zounkon", "Kpanroun"], deadline: "48 heures", photos: ["", "", ""] },
+  { slug: "pressing-etoile", name: "Pressing Étoile", district: "Hêvié Dodji · Atlantique", description: "Pressing de démonstration proposant un service express.", rating: 4.7, reviews: 84, accent: "#F59E0B", delivery: "Livraison le lendemain", phone: "+229 01 67 30 40 50", address: "Carrefour central, Hêvié Dodji, Atlantique", whatsapp: "+229 01 67 30 40 50", openingHours: "Lundi–Samedi : 07 h 30–19 h 00", zones: ["Hêvié Dodji", "Aguégué", "Tankpè"], deadline: "24 heures", photos: ["", "", ""] },
 ];
 
 export const services: Service[] = [

@@ -1,24 +1,51 @@
-import { Check, PackageCheck, Search } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { Search } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
 export default function TrackingPage() {
-  const steps = [
-    ["Commande reçue","27 déc. · 09 h 10",true],
-    ["Collecte effectuée","27 déc. · 14 h 32",true],
-    ["Réception au pressing","27 déc. · 15 h 05",true],
-    ["Nettoyage en cours","En cours",true],
-    ["Repassage","À venir",false],
-    ["Prêt à être livré","À venir",false],
-  ] as const;
+  const [number, setNumber] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
+  async function track(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoading(true);
+    setMessage("");
+    try {
+      const supabase = createClient();
+      const { data, error } = await supabase
+        .from("orders")
+        .select("number,status,created_at,delivery_at")
+        .eq("number", number.trim().toUpperCase())
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        setMessage("Aucune commande ne correspond à ce numéro.");
+        return;
+      }
+      setMessage(`Commande ${data.number} trouvée. Statut actuel : ${data.status}.`);
+    } catch (error) {
+      setMessage(error instanceof Error && error.message === "SUPABASE_NOT_CONFIGURED"
+        ? "Le suivi en ligne n’est pas encore disponible : la configuration Supabase est requise."
+        : "Impossible de consulter cette commande pour le moment.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
-    <div className="mx-auto max-w-4xl px-5 py-12 lg:px-8">
-      <h1 className="text-4xl font-black text-navy">Suivre une commande</h1>
-      <div className="mt-6 flex rounded-2xl bg-white p-3 shadow-soft"><Search className="ml-2 text-slate-400"/><input className="flex-1 px-3 outline-none" defaultValue="LEQ-2026-00018"/><button className="rounded-xl bg-navy px-5 py-3 font-bold text-white">Suivre</button></div>
-      <div className="mt-8 overflow-hidden rounded-2xl bg-white shadow-soft">
-        <div className="flex items-center justify-between border-b p-5"><div><p className="text-xs text-slate-500">Commande</p><p className="mt-1 font-black text-navy">LEQ-2026-00018</p></div><span className="rounded-full bg-emerald/10 px-3 py-1 text-xs font-bold text-emerald">Nettoyage en cours</span></div>
-        <div className="p-5 sm:p-8">
-          {steps.map(([label,date,done],i)=><div key={label} className="relative flex gap-4 pb-7 last:pb-0"><div className={`z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full ${done?"bg-emerald text-white":"border-2 border-slate-200 bg-white text-slate-300"}`}>{done?<Check size={16}/>:<PackageCheck size={15}/>}</div>{i<steps.length-1&&<div className="absolute left-4 top-8 h-full w-px bg-slate-200"/>}<div><p className={`font-bold ${done?"text-navy":"text-slate-400"}`}>{label}</p><p className="mt-1 text-xs text-slate-400">{date}</p></div></div>)}
-        </div>
-      </div>
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-5 sm:py-12 lg:px-8">
+      <h1 className="text-3xl font-black text-navy sm:text-4xl">Suivre une commande</h1>
+      <p className="mt-3 text-slate-600">Entrez le numéro communiqué lors de la confirmation de votre commande.</p>
+      <form onSubmit={track} className="mt-6 flex rounded-2xl bg-white p-3 shadow-soft">
+        <label htmlFor="order-number" className="sr-only">Numéro de commande</label>
+        <Search className="ml-2 mt-3 text-slate-400" aria-hidden="true"/>
+        <input id="order-number" value={number} onChange={(event)=>setNumber(event.target.value)} required className="min-w-0 flex-1 px-3 outline-none" placeholder="LEQ-2026-00001"/>
+        <button disabled={loading} className="rounded-xl bg-navy px-5 py-3 font-bold text-white disabled:opacity-60">{loading ? "Recherche…" : "Suivre"}</button>
+      </form>
+      {message && <div role="status" className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700">{message}</div>}
     </div>
   );
 }

@@ -16,7 +16,7 @@
     "clsx": "latest",
     "framer-motion": "latest",
     "lucide-react": "latest",
-    "next": "15.5.9",
+    "next": "15.5.31",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-hook-form": "latest",
@@ -25,12 +25,13 @@
     "zod": "latest"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "latest",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "autoprefixer": "latest",
     "eslint": "latest",
-    "eslint-config-next": "15.5.9",
+    "eslint-config-next": "15.5.31",
     "postcss": "latest",
     "tailwindcss": "3.4.17",
     "typescript": "latest",
